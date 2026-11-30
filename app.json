@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "Shilpi",
+    "slug": "shilpi-android",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shilpi.studio",
+      "buildNumber": "2",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Allow Shilpi to access your camera to scan Web Terminal QR codes and take client portfolio photos.",
+        "NSMicrophoneUsageDescription": "Allow Shilpi to access your microphone when recording video consultations or client notes.",
+        "NSPhotoLibraryUsageDescription": "Allow Shilpi to access your photo library to choose client portfolio photos and profile images.",
+        "NSPhotoLibraryAddUsageDescription": "Allow Shilpi to save client portfolio photos, invoices, and reports to your photo library.",
+        "NSContactsUsageDescription": "Allow Shilpi to access your contacts to import clients into your directory.",
+        "NSLocationWhenInUseUsageDescription": "Allow Shilpi to find verified beauticians near your current location.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "plugins": [
+      "./plugins/withCleartextTraffic.js",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Shilpi to access your camera to scan Web Terminal QR codes and take client portfolio photos.",
+          "microphonePermission": "Allow Shilpi to access your microphone when recording video consultations or client notes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Shilpi to access your photo library to choose client portfolio photos and profile images."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Allow Shilpi to access your contacts to import clients into your directory."
+        }
+      ],
+      "expo-location",
+      "expo-notifications",
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-video"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "31692297-243d-4c12-87d3-95d04776b65a"
+      }
+    }
+  }
+}
