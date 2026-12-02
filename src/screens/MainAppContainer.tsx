@@ -78,6 +78,19 @@ export const MainAppContainer: React.FC<MainAppContainerProps> = ({
   const [activeSheet, setActiveSheet] = useState<ActionSheetData | null>(null);
   const [isExitModalVisible, setIsExitModalVisible] = useState(false);
   const screenHistoryRef = useRef<string[]>([]);
+  const sessionExpiredHandledRef = useRef(false);
+
+  const handleSessionExpired = () => {
+    if (sessionExpiredHandledRef.current) return;
+    sessionExpiredHandledRef.current = true;
+    AsyncStorage.removeItem('@shilpi_token').catch(() => {});
+    Alert.alert(
+      'Session Expired',
+      'Please sign in again to continue.',
+      [{ text: 'Sign In', onPress: () => onLogout() }],
+      { cancelable: false }
+    );
+  };
 
   // App Data State — Strictly scoped to authenticated studio (beauticianId)
   const [beauticianId, setBeauticianId] = useState<string | null>(null);
@@ -218,9 +231,7 @@ export const MainAppContainer: React.FC<MainAppContainerProps> = ({
           }
         } catch (meErr: any) {
           if (meErr?.status === 401) {
-            Alert.alert('Session Expired', 'Please sign in again to continue.', [
-              { text: 'Sign In', onPress: () => onLogout() },
-            ]);
+            handleSessionExpired();
             return;
           }
         }
@@ -507,9 +518,7 @@ export const MainAppContainer: React.FC<MainAppContainerProps> = ({
           }
         } catch (apiErr: any) {
           if (apiErr?.status === 401) {
-            Alert.alert('Session Expired', 'Please sign in again to continue.', [
-              { text: 'Sign In', onPress: () => onLogout() },
-            ]);
+            handleSessionExpired();
           } else {
             console.log('Backend clients fetch warning:', apiErr);
           }
